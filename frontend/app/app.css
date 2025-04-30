@@ -2,3 +2,8 @@
 
 @theme {
 }
+
+html,
+body {
+  @apply size-full;
+}
