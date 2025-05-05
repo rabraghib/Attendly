@@ -3,6 +3,7 @@ from rest_framework import generics
 from rest_framework.filters import SearchFilter, OrderingFilter
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticated, AllowAny, IsAuthenticatedOrReadOnly
+from rest_framework.response import Response
 
 from backend.models import User, Event, Booking
 from backend.serializers import UserSerializer, RegisterSerializer, EventSerializer, BookingSerializer
@@ -27,9 +28,20 @@ class FeaturedEventListView(generics.ListAPIView):
 
 
 class EventListPagination(PageNumberPagination):
-    page_size = 10
+    page_size = 12
     page_size_query_param = 'page_size'
     max_page_size = 100
+    def get_paginated_response(self, data):
+        return Response({
+            'results': data,
+            'pagination': {
+                'count': self.page.paginator.count,
+                'next': self.get_next_link(),
+                'previous': self.get_previous_link(),
+                'range': [self.page.start_index(), self.page.end_index()],
+            },
+        })
+
 
 class EventListCreateView(generics.ListCreateAPIView):
     queryset = Event.objects.filter(published=True).order_by('-start_datetime')

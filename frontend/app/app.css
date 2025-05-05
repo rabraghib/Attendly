@@ -3,6 +3,12 @@
 @theme {
 }
 
+@layer components {
+  .app-container {
+    @apply w-full px-6 mx-auto max-w-7xl;
+  }
+}
+
 html,
 body {
   @apply size-full;

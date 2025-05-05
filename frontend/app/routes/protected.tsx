@@ -1,14 +1,12 @@
-import { useEffect } from 'react';
-import { Outlet, useNavigate } from 'react-router';
-import { ACCESS_TOKEN_KEY } from '~/core/constants';
+import { Navigate, Outlet } from 'react-router';
+import { useAuth } from '~/core/auth';
 
 export default function Protected() {
-  const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
 
-  useEffect(() => {
-    const isLoggedIn = !!localStorage.getItem(ACCESS_TOKEN_KEY);
-    if (!isLoggedIn) navigate('/login');
-  }, [navigate]);
+  if (!isAuthenticated) {
+    return <Navigate to="/login" />;
+  }
 
   return <Outlet />;
 }

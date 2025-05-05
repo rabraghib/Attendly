@@ -10,6 +10,7 @@ import {
 import type { Route } from './+types/root';
 import './app.css';
 import { Toaster } from 'react-hot-toast';
+import { AuthProvider } from './core/auth';
 
 export const links: Route.LinksFunction = () => [];
 
@@ -22,19 +23,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="bg-slate-200">
+      <body className="bg-slate-100">
         {children}
         <ScrollRestoration />
         <Scripts />
 
-        <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
+        <Toaster position="bottom-center" toastOptions={{ duration: 4000 }} />
       </body>
     </html>
   );
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <AuthProvider>
+      <Outlet />
+    </AuthProvider>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

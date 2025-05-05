@@ -40,7 +40,7 @@ export default function Login() {
 
       <FormField label="Username" error={errors.username?.message}>
         <input
-          type="username"
+          autoComplete="username"
           {...register('username', { required: 'Username is required' })}
         />
       </FormField>
@@ -48,6 +48,7 @@ export default function Login() {
       <FormField label="Password" error={errors.password?.message}>
         <input
           type="password"
+          autoComplete="current-password"
           {...register('password', { required: 'Password is required' })}
         />
       </FormField>

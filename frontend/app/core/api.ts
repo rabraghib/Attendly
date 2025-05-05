@@ -23,16 +23,17 @@ api.interceptors.response.use(
     if (isTokenExpired && refreshToken) {
       originalRequest._retry = true;
       try {
-        const { data } = await axios.post('/auth/refresh', {
-          refresh: refreshToken,
-        });
+        const { data } = await axios.post(
+          '/auth/refresh',
+          { refresh: refreshToken },
+          { baseURL: API_BASE_URL }
+        );
         localStorage.setItem(ACCESS_TOKEN_KEY, data.access);
         originalRequest.headers.Authorization = `Bearer ${data.access}`;
         return api(originalRequest);
       } catch (err) {
         console.error('Refresh failed:', err);
         localStorage.clear();
-        // TODO: Redirect to login page or show a message
       }
     }
     return Promise.reject(error);
