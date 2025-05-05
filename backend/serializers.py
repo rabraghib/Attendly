@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from backend.models import User
+from backend.models import User, Event, Booking
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -28,3 +28,21 @@ class RegisterSerializer(serializers.ModelSerializer):
             user.avatar = avatar
             user.save()
         return user
+
+class EventSerializer(serializers.ModelSerializer):
+    organizer = UserSerializer(read_only=True)
+
+    class Meta:
+        model = Event
+        fields = '__all__'
+        read_only_fields = ['organizer', 'created_at', 'updated_at']
+
+
+class BookingSerializer(serializers.ModelSerializer):
+    attendee = UserSerializer(read_only=True)
+    event = EventSerializer(read_only=True)
+
+    class Meta:
+        model = Booking
+        fields = '__all__'
+        read_only_fields = ['attendee', 'created_at']
