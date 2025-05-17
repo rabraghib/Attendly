@@ -31,11 +31,28 @@ class RegisterSerializer(serializers.ModelSerializer):
 
 class EventSerializer(serializers.ModelSerializer):
     organizer = UserSerializer(read_only=True)
+    remaining_spots = serializers.SerializerMethodField()
+    my_booking = serializers.SerializerMethodField()
 
     class Meta:
         model = Event
         fields = '__all__'
         read_only_fields = ['organizer', 'created_at', 'updated_at']
+
+    def get_remaining_spots(self, obj):
+        return obj.remaining_spots
+
+    def get_my_booking(self, obj):
+        user = self.context['request'].user
+        if user.is_authenticated:
+            booking = obj.bookings.filter(attendee=user).first()
+            if booking:
+                return {
+                    'id': booking.id,
+                    'quantity': booking.quantity,
+                    'created_at': booking.created_at,
+                }
+        return None
 
 
 class BookingSerializer(serializers.ModelSerializer):

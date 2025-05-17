@@ -25,6 +25,11 @@ class Event(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    @property
+    def remaining_spots(self):
+        booked = self.bookings.aggregate(total=models.Sum('quantity'))['total'] or 0
+        return max(self.capacity - booked, 0)
+
     def __str__(self):
         return self.title
 

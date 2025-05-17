@@ -18,6 +18,12 @@ export type IEvent = {
   location_type: 'physical' | 'online';
   location: string;
   capacity: number;
+  remaining_spots: number;
+  my_booking: {
+    id: number;
+    quantity: number;
+    created_at: string;
+  } | null;
   published: boolean;
 };
 

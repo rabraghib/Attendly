@@ -4,6 +4,7 @@ from rest_framework.filters import SearchFilter, OrderingFilter
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticated, AllowAny, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
+from django.db.models import Q
 
 from backend.models import User, Event, Booking
 from backend.serializers import UserSerializer, RegisterSerializer, EventSerializer, BookingSerializer
@@ -58,10 +59,22 @@ class EventListCreateView(generics.ListCreateAPIView):
     def perform_create(self, serializer):
         serializer.save(organizer=self.request.user)
 
+class OrganizerEventView(generics.ListAPIView):
+    serializer_class = EventSerializer
+    permission_classes = [IsAuthenticated]
+    pagination_class = EventListPagination
+
+    def get_queryset(self):
+        return Event.objects.filter(organizer=self.request.user)
+
+
 class EventDetailView(generics.RetrieveAPIView):
-    queryset = Event.objects.filter(published=True)
     serializer_class = EventSerializer
     permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        user = self.request.user
+        return Event.objects.filter(Q(published=True) | Q(organizer=user))
 
 class BookingListCreateView(generics.ListCreateAPIView):
     serializer_class = BookingSerializer
@@ -72,7 +85,15 @@ class BookingListCreateView(generics.ListCreateAPIView):
 
     def perform_create(self, serializer):
         event_id = self.request.data.get('event')
-        serializer.save(attendee=self.request.user, event_id=event_id)
+        quantity = serializer.validated_data['quantity']
+
+        existing_booking = Booking.objects.filter(attendee=self.request.user, event_id=event_id).first()
+
+        if existing_booking:
+            existing_booking.quantity += quantity
+            existing_booking.save()
+        else:
+            serializer.save(attendee=self.request.user, event_id=event_id)
 
 class BookingDetailView(generics.RetrieveAPIView):
     queryset = Booking.objects.all()

@@ -1,6 +1,13 @@
 type FormattedEventPeriod = {
-  formattedDate: string;
-  formattedTime?: string;
+  isSameDay: boolean;
+  isSameMonth: boolean;
+  isSameYear: boolean;
+  startTime: string;
+  endTime: string;
+  startDate: string;
+  endDate: string;
+  startDateWithYear: string;
+  endDateWithYear: string;
 };
 
 export function formatEventPeriod(
@@ -15,47 +22,37 @@ export function formatEventPeriod(
   const isSameMonth =
     start.getMonth() === end.getMonth() &&
     start.getFullYear() === end.getFullYear();
-
-  if (isSameDay) {
-    const formattedDate = start.toLocaleDateString(locale, {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-    });
-    const startFormattedTime = start.toLocaleTimeString(locale, {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-
-    const endFormattedTime = end.toLocaleTimeString(locale, {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-
-    return {
-      formattedDate,
-      formattedTime: `${startFormattedTime} - ${endFormattedTime}`,
-    };
-  }
-
-  if (isSameMonth) {
-    return {
-      formattedDate: `${start.toLocaleDateString(locale, {
-        day: 'numeric',
-      })} - ${end.toLocaleDateString(locale, {
-        day: 'numeric',
-        month: 'short',
-      })}`,
-    };
-  }
+  const isSameYear = start.getFullYear() === end.getFullYear();
 
   return {
-    formattedDate: `${start.toLocaleDateString(locale, {
+    isSameDay,
+    isSameMonth,
+    isSameYear,
+    startTime: start.toLocaleTimeString(locale, {
+      hour: '2-digit',
+      minute: '2-digit',
+    }),
+    endTime: end.toLocaleTimeString(locale, {
+      hour: '2-digit',
+      minute: '2-digit',
+    }),
+    startDate: start.toLocaleDateString(locale, {
       month: 'short',
       day: 'numeric',
-    })} - ${end.toLocaleDateString(locale, {
+    }),
+    endDate: end.toLocaleDateString(locale, {
       month: 'short',
       day: 'numeric',
-    })}`,
+    }),
+    startDateWithYear: start.toLocaleDateString(locale, {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    }),
+    endDateWithYear: end.toLocaleDateString(locale, {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    }),
   };
 }

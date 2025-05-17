@@ -1,6 +1,7 @@
 @reference "../../app.css";
 
-.form-field input,
-.form-field select {
+.form-field .input,
+.form-field input:not(.form-field .input input),
+.form-field select:not(.form-field .input select) {
   @apply block w-full p-2 bg-slate-50 border border-slate-300 text-slate-900 rounded-lg focus:border-indigo-600;
 }

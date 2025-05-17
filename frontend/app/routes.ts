@@ -20,7 +20,6 @@ export default [
       route('profile', 'routes/profile.tsx'),
 
       route('my-bookings', 'routes/bookings/my-bookings.tsx'),
-      route('events/:eventId/book', 'routes/bookings/booking.tsx'),
 
       route('organizer/events', 'routes/organizer/organizer-events.tsx'),
       route('organizer/events/create', 'routes/organizer/create-event.tsx'),

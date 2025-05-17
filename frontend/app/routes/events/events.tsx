@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { useAPIGet } from '~/core/fetch';
 import type { IEvent, PaginatedResult } from '~/core/models';
 import EventCard from '~/shared/components/EventCard';
@@ -13,7 +13,7 @@ type EventsFilters = {
 };
 
 export default function Events() {
-  let [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const filters = normalizeQueryParams(searchParams);
 
   const [searchUrl, setSearchUrl] = useState('/events');

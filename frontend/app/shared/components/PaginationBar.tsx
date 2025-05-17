@@ -1,6 +1,6 @@
 import type { PaginationMetadata } from '~/core/models';
-import { ChevronLeftIcon } from '../icons/ChevronLeftIcon';
-import { ChevronRightIcon } from '../icons/ChevronRightIcon';
+import IconButton from './IconButton';
+import { ChevronLeftIcon, ChevronRightIcon } from '../icons';
 
 type PaginationBarProps = {
   metadata: PaginationMetadata;
@@ -17,46 +17,22 @@ export default function PaginationBar({
         {metadata.range.join(' - ')} of {metadata.count}
       </span>
 
-      <PaginatedButton
+      <IconButton
         disabled={!metadata.previous}
         onClick={() => {
           metadata.previous && onPageChange && onPageChange(metadata.previous);
         }}
       >
-        <div className="block w-full">
-          <ChevronLeftIcon />
-        </div>
-      </PaginatedButton>
-      <PaginatedButton
+        <ChevronLeftIcon className="size-8" />
+      </IconButton>
+      <IconButton
         disabled={!metadata.next}
         onClick={() => {
           metadata.next && onPageChange && onPageChange(metadata.next);
         }}
       >
-        <div className="block w-full">
-          <ChevronRightIcon />
-        </div>
-      </PaginatedButton>
+        <ChevronRightIcon className="size-8" />
+      </IconButton>
     </div>
-  );
-}
-
-function PaginatedButton({
-  disabled = false,
-  onClick,
-  children,
-}: {
-  disabled?: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      className="p-2 rounded-full hover:bg-black/10 size-10 cursor-pointer flex items-center justify-center disabled:text-slate-400 disabled:hover:bg-white"
-    >
-      {children}
-    </button>
   );
 }
