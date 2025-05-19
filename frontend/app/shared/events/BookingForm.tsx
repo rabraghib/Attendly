@@ -7,7 +7,7 @@ import { handleFormError } from '../utils/errors';
 import FormField from '../components/FormField';
 import SubmitButton from '../components/SubmitButton';
 import IconButton from '../components/IconButton';
-import { MinusIcon, PlusIcon } from '../icons';
+import { MinusIcon, PlusIcon } from 'lucide-react';
 
 type BookingFormInputs = {
   quantity: number;

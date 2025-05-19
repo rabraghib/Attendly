@@ -2,7 +2,7 @@ import type { IEvent } from '~/core/models';
 import { Badge } from './Badge';
 import { Link } from 'react-router';
 import { formatEventPeriod } from '../utils/time';
-import { GlobeIcon, MapPinIcon, CalendarIcon, ClockIcon } from '../icons';
+import { GlobeIcon, MapPinIcon, CalendarIcon, ClockIcon } from 'lucide-react';
 
 export default function EventCard({ event }: { event: IEvent }) {
   const formatted = formatEventPeriod(event.start_datetime, event.end_datetime);

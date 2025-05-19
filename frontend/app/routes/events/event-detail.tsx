@@ -4,7 +4,13 @@ import type { IEvent } from '~/core/models';
 import { Badge } from '~/shared/components/Badge';
 import { BookingForm } from '~/shared/events/BookingForm';
 import { PublishEventButton } from '~/shared/events/PublishEventButton';
-import { CalendarIcon, ClockIcon, GlobeIcon, MapPinIcon } from '~/shared/icons';
+import {
+  CalendarIcon,
+  ClockIcon,
+  GlobeIcon,
+  MapPinIcon,
+  PencilIcon,
+} from 'lucide-react';
 import { formatEventPeriod } from '~/shared/utils/time';
 import EventCard from '~/shared/components/EventCard';
 
@@ -23,6 +29,7 @@ export default function EventDetail() {
       </div>
     );
   }
+
   return (
     <div className="app-container pt-6 pb-14">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
@@ -57,7 +64,20 @@ function EventDetailContent({ event }: { event: IEvent }) {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-3xl font-semibold text-slate-900">{event.title}</h1>
+        <div className="flex items-center justify-between">
+          <h1 className="text-3xl font-semibold text-slate-900">
+            {event.title}
+          </h1>
+          {true && (
+            <Link
+              to={`/my-events/${event.id}/edit`}
+              className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50"
+            >
+              <PencilIcon className="size-4" />
+              Edit Event
+            </Link>
+          )}
+        </div>
         <p className="text-base text-slate-600 line-clamp-3">
           {event.description}
         </p>

@@ -5,7 +5,7 @@ import EventCard from '~/shared/components/EventCard';
 import PaginationBar from '~/shared/components/PaginationBar';
 
 export default function MyEvents() {
-  const [searchUrl, setSearchUrl] = useState('/my-events');
+  const [searchUrl, setSearchUrl] = useState('/organizer/events');
   const { data: result } = useAPIGet<PaginatedResult<IEvent>>(searchUrl);
 
   return (

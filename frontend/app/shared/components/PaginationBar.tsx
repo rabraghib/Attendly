@@ -1,6 +1,6 @@
 import type { PaginationMetadata } from '~/core/models';
 import IconButton from './IconButton';
-import { ChevronLeftIcon, ChevronRightIcon } from '../icons';
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 
 type PaginationBarProps = {
   metadata: PaginationMetadata;
