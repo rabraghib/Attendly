@@ -112,6 +112,13 @@ class BookingListCreateView(generics.ListCreateAPIView):
             serializer.save(attendee=self.request.user, event_id=event_id)
 
 class BookingDetailView(generics.RetrieveAPIView):
-    queryset = Booking.objects.all()
     serializer_class = BookingSerializer
     permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return Booking.objects.filter(attendee=self.request.user)
+
+    def delete(self, request, *args, **kwargs):
+        booking = self.get_object()
+        booking.delete()
+        return Response(status=204)

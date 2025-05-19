@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { formatEventPeriod } from '~/shared/utils/time';
 import EventCard from '~/shared/components/EventCard';
+import IconButton from '~/shared/components/IconButton';
 
 export default function EventDetail() {
   const { eventId } = useParams();
@@ -69,12 +70,10 @@ function EventDetailContent({ event }: { event: IEvent }) {
             {event.title}
           </h1>
           {true && (
-            <Link
-              to={`/my-events/${event.id}/edit`}
-              className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50"
-            >
-              <PencilIcon className="size-4" />
-              Edit Event
+            <Link to={`/my-events/${event.id}/edit`}>
+              <IconButton>
+                <PencilIcon className="size-4" />
+              </IconButton>
             </Link>
           )}
         </div>

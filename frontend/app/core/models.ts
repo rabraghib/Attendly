@@ -39,3 +39,11 @@ export type PaginatedResult<T> = {
   results: T[];
   pagination: PaginationMetadata;
 };
+
+export type IBooking = {
+  id: number;
+  attendee: User;
+  event: IEvent;
+  quantity: number;
+  created_at: string;
+};
