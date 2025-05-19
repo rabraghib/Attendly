@@ -4,8 +4,8 @@ import type { IEvent, PaginatedResult } from '~/core/models';
 import EventCard from '~/shared/components/EventCard';
 import PaginationBar from '~/shared/components/PaginationBar';
 
-export default function OrganizerEvents() {
-  const [searchUrl, setSearchUrl] = useState('/organizer/events');
+export default function MyEvents() {
+  const [searchUrl, setSearchUrl] = useState('/my-events');
   const { data: result } = useAPIGet<PaginatedResult<IEvent>>(searchUrl);
 
   return (

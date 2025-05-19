@@ -3,8 +3,10 @@ import { useAPIGet } from '~/core/fetch';
 import type { IEvent } from '~/core/models';
 import { Badge } from '~/shared/components/Badge';
 import { BookingForm } from '~/shared/events/BookingForm';
+import { PublishEventButton } from '~/shared/events/PublishEventButton';
 import { CalendarIcon, ClockIcon, GlobeIcon, MapPinIcon } from '~/shared/icons';
 import { formatEventPeriod } from '~/shared/utils/time';
+import EventCard from '~/shared/components/EventCard';
 
 export default function EventDetail() {
   const { eventId } = useParams();
@@ -22,20 +24,30 @@ export default function EventDetail() {
     );
   }
   return (
-    <div className="app-container pt-6 pb-10 ">
+    <div className="app-container pt-6 pb-14">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <div className="lg:col-span-2">
           <EventDetailContent event={event} />
         </div>
-        <BookingForm event={event} />
+        {event.published ? (
+          <BookingForm event={event} />
+        ) : (
+          <PublishEventButton event={event} />
+        )}
       </div>
 
-      <div className="mt-10">
-        <h2 className="text-2xl font-semibold text-slate-900 mb-4">
-          Other events by {event.organizer.first_name}
-        </h2>
-        <div>TODO</div>
-      </div>
+      {event.related_events && event.related_events.length > 0 && (
+        <div className="mt-14">
+          <h2 className="text-2xl font-semibold text-slate-900 mb-6">
+            Other events by {event.organizer.first_name}
+          </h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {event.related_events.map((relatedEvent) => (
+              <EventCard key={relatedEvent.id} event={relatedEvent} />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -21,12 +21,9 @@ export default [
 
       route('my-bookings', 'routes/bookings/my-bookings.tsx'),
 
-      route('organizer/events', 'routes/organizer/organizer-events.tsx'),
-      route('organizer/events/create', 'routes/organizer/create-event.tsx'),
-      route(
-        'organizer/events/:eventId/edit',
-        'routes/organizer/edit-event.tsx'
-      ),
+      route('my-events', 'routes/organizer/my-events.tsx'),
+      route('my-events/create', 'routes/organizer/create-event.tsx'),
+      route('my-events/:eventId/edit', 'routes/organizer/edit-event.tsx'),
     ]),
   ]),
 ] satisfies RouteConfig;

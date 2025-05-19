@@ -55,6 +55,21 @@ class EventSerializer(serializers.ModelSerializer):
         return None
 
 
+class EventDetailSerializer(EventSerializer):
+    related_events = serializers.SerializerMethodField()
+
+    class Meta(EventSerializer.Meta):
+        read_only_fields = EventSerializer.Meta.read_only_fields + ['related_events']
+
+    def get_related_events(self, obj):
+        related_events = Event.objects.filter(
+            organizer=obj.organizer,
+            published=True
+        ).exclude(id=obj.id).order_by('?')[:6]
+        
+        return EventSerializer(related_events, many=True, context=self.context).data
+
+
 class BookingSerializer(serializers.ModelSerializer):
     attendee = UserSerializer(read_only=True)
     event = EventSerializer(read_only=True)

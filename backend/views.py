@@ -5,9 +5,16 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticated, AllowAny, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 from django.db.models import Q
+from rest_framework import serializers
 
 from backend.models import User, Event, Booking
-from backend.serializers import UserSerializer, RegisterSerializer, EventSerializer, BookingSerializer
+from backend.serializers import (
+    UserSerializer, 
+    RegisterSerializer, 
+    EventSerializer, 
+    EventDetailSerializer,
+    BookingSerializer
+)
 
 class AuthRegisterView(generics.CreateAPIView):
     queryset = User.objects.all()
@@ -68,13 +75,18 @@ class OrganizerEventView(generics.ListAPIView):
         return Event.objects.filter(organizer=self.request.user)
 
 
-class EventDetailView(generics.RetrieveAPIView):
-    serializer_class = EventSerializer
-    permission_classes = [AllowAny]
+class EventDetailView(generics.RetrieveUpdateAPIView):
+    serializer_class = EventDetailSerializer
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get_queryset(self):
         user = self.request.user
         return Event.objects.filter(Q(published=True) | Q(organizer=user))
+
+    def perform_update(self, serializer):
+        if serializer.instance.organizer != self.request.user:
+            raise serializers.ValidationError("You can only update your own events")
+        serializer.save()
 
 class BookingListCreateView(generics.ListCreateAPIView):
     serializer_class = BookingSerializer
@@ -86,6 +98,10 @@ class BookingListCreateView(generics.ListCreateAPIView):
     def perform_create(self, serializer):
         event_id = self.request.data.get('event')
         quantity = serializer.validated_data['quantity']
+        
+        event = Event.objects.get(id=event_id)
+        if not event.published:
+            raise serializers.ValidationError("Cannot book an unpublished event")
 
         existing_booking = Booking.objects.filter(attendee=self.request.user, event_id=event_id).first()
 

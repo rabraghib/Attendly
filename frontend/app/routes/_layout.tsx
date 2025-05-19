@@ -33,7 +33,7 @@ const Navbar = () => {
             <div className="hidden md:flex gap-4">
               <NavbarLink to="/events">Discover Events</NavbarLink>
               <NavbarLink to="/my-bookings">My Bookings</NavbarLink>
-              <NavbarLink to="/organizer/events">Organizer</NavbarLink>
+              <NavbarLink to="/my-events">Organizer</NavbarLink>
             </div>
           )}
 
@@ -53,7 +53,7 @@ const Navbar = () => {
           <div className="flex h-10 items-center justify-center gap-4 md:hidden">
             <NavbarLink to="/events">Discover Events</NavbarLink>
             <NavbarLink to="/my-bookings">My Bookings</NavbarLink>
-            <NavbarLink to="/organizer/events">Organizer</NavbarLink>
+            <NavbarLink to="/my-events">Organizer</NavbarLink>
           </div>
         )}
       </div>

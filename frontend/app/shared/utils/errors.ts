@@ -4,7 +4,7 @@ import toast from 'react-hot-toast';
 
 export function handleFormError<T extends FieldValues>(
   error: unknown,
-  setError: UseFormSetError<T>
+  setError?: UseFormSetError<T>
 ) {
   console.error(error);
 
@@ -16,7 +16,7 @@ export function handleFormError<T extends FieldValues>(
   const axiosError = error as AxiosError<any>;
   const data = axiosError.response?.data;
 
-  if (data && typeof data === 'object') {
+  if (setError && data && typeof data === 'object') {
     for (const [field, messages] of Object.entries(data)) {
       if (Array.isArray(messages)) {
         setError(field as Path<T>, {
