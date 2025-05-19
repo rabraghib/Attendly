@@ -69,6 +69,7 @@ function EventDetailContent({ event }: { event: IEvent }) {
           <h1 className="text-3xl font-semibold text-slate-900">
             {event.title}
           </h1>
+          {/* TODO: user is organizer field */}
           {true && (
             <Link to={`/my-events/${event.id}/edit`}>
               <IconButton>

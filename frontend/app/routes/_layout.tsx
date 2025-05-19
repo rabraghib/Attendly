@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import { useAuth } from '~/core/auth';
 import SubmitButton from '~/shared/components/SubmitButton';
+import IconButton from '~/shared/components/IconButton';
+import { PlusIcon } from 'lucide-react';
 
 const NavbarLink = ({ to, children }: { to: string; children: ReactNode }) => {
   return (
@@ -30,18 +32,25 @@ const Navbar = () => {
           </Link>
 
           {isAuthenticated && (
-            <div className="hidden md:flex gap-4">
+            <div className="hidden md:flex items-center gap-4">
               <NavbarLink to="/events">Discover Events</NavbarLink>
               <NavbarLink to="/my-bookings">My Bookings</NavbarLink>
               <NavbarLink to="/my-events">Organizer</NavbarLink>
             </div>
           )}
 
-          <div className="space-x-4">
+          <div className="flex items-center gap-2">
             {isAuthenticated ? (
-              <Link to="/profile">
-                <SubmitButton>My Profile</SubmitButton>
-              </Link>
+              <>
+                <Link to="/profile">
+                  <SubmitButton>My Profile</SubmitButton>
+                </Link>
+                <Link to="/my-events/create">
+                  <IconButton themeClassName="rounded-lg text-indigo-600 bg-indigo-100 hover:bg-indigo-200">
+                    <PlusIcon className="size-6" />
+                  </IconButton>
+                </Link>
+              </>
             ) : (
               <Link to="/login">
                 <SubmitButton>Get Started</SubmitButton>

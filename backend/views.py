@@ -72,7 +72,7 @@ class OrganizerEventView(generics.ListAPIView):
     pagination_class = EventListPagination
 
     def get_queryset(self):
-        return Event.objects.filter(organizer=self.request.user)
+        return Event.objects.filter(organizer=self.request.user).order_by('-start_datetime')
 
 
 class EventDetailView(generics.RetrieveUpdateAPIView):
