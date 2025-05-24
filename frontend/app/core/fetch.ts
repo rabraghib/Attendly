@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import api from './api';
 import { AxiosError } from 'axios';
+import { useLocation } from 'react-router';
 
 type APIGetState<T> = {
   data: T | null;
@@ -14,6 +15,11 @@ export function useAPIGet<T>(url: string): APIGetState<T> {
   const [error, setError] = useState<Error | null>(null);
   const [loading, setLoading] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+
+  const location = useLocation();
+  useEffect(() => {
+    fetchData();
+  }, [location.key]);
 
   const fetchData = useCallback(async () => {
     if (abortRef.current) {

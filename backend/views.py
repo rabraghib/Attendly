@@ -80,8 +80,9 @@ class EventDetailView(generics.RetrieveUpdateAPIView):
     permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get_queryset(self):
-        user = self.request.user
-        return Event.objects.filter(Q(published=True) | Q(organizer=user))
+        if not self.request.user.is_authenticated:
+            return Event.objects.filter(published=True)
+        return Event.objects.filter(Q(published=True) | Q(organizer=self.request.user))
 
     def perform_update(self, serializer):
         if serializer.instance.organizer != self.request.user:
@@ -93,7 +94,7 @@ class BookingListCreateView(generics.ListCreateAPIView):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return Booking.objects.filter(attendee=self.request.user)
+        return Booking.objects.filter(attendee=self.request.user).order_by('-created_at')
 
     def perform_create(self, serializer):
         event_id = self.request.data.get('event')

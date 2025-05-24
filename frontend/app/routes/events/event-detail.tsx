@@ -14,6 +14,7 @@ import {
 import { formatEventPeriod } from '~/shared/utils/time';
 import EventCard from '~/shared/components/EventCard';
 import IconButton from '~/shared/components/IconButton';
+import { useAuth } from '~/core/auth';
 
 export default function EventDetail() {
   const { eventId } = useParams();
@@ -22,6 +23,7 @@ export default function EventDetail() {
     loading,
     error,
   } = useAPIGet<IEvent>(`/events/${eventId}`);
+
   if (!event) {
     return (
       <div className="app-container pt-6 pb-10">
@@ -33,7 +35,7 @@ export default function EventDetail() {
 
   return (
     <div className="app-container pt-6 pb-14">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start py-10">
         <div className="lg:col-span-2">
           <EventDetailContent event={event} />
         </div>
@@ -62,6 +64,7 @@ export default function EventDetail() {
 
 function EventDetailContent({ event }: { event: IEvent }) {
   const formatted = formatEventPeriod(event.start_datetime, event.end_datetime);
+
   return (
     <div className="space-y-6">
       <div className="space-y-2">
@@ -69,8 +72,7 @@ function EventDetailContent({ event }: { event: IEvent }) {
           <h1 className="text-3xl font-semibold text-slate-900">
             {event.title}
           </h1>
-          {/* TODO: user is organizer field */}
-          {true && (
+          {event.can_edit && (
             <Link to={`/my-events/${event.id}/edit`}>
               <IconButton>
                 <PencilIcon className="size-4" />

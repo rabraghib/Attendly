@@ -25,6 +25,7 @@ export type IEvent = {
     created_at: string;
   } | null;
   published: boolean;
+  can_edit: boolean;
   related_events?: IEvent[];
 };
 

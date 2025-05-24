@@ -1,11 +1,12 @@
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import api from '~/core/api';
+import type { IEvent } from '~/core/models';
 import { handleFormError } from '../utils/errors';
 import FormField from '../components/FormField';
 import SubmitButton from '../components/SubmitButton';
 
-type CreateEventFormInputs = {
+type EventFormInputs = {
   title: string;
   description: string;
   category: string;
@@ -28,21 +29,39 @@ const CATEGORIES = [
   'Other',
 ];
 
-export function CreateEventForm() {
+export function CreateEventForm({ event }: { event?: IEvent }) {
   const navigate = useNavigate();
   const {
     register,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<CreateEventFormInputs>();
+  } = useForm<EventFormInputs>({
+    defaultValues: event
+      ? {
+          title: event.title,
+          description: event.description,
+          category: event.category,
+          start_datetime: event.start_datetime.slice(0, 16),
+          end_datetime: event.end_datetime.slice(0, 16),
+          location_type: event.location_type,
+          location: event.location,
+          capacity: event.capacity,
+        }
+      : undefined,
+  });
 
-  const onSubmit = async (data: CreateEventFormInputs) => {
+  const onSubmit = async (data: EventFormInputs) => {
     try {
-      const response = await api.post('/events', data);
-      navigate(`/events/${response.data.id}`);
+      if (event) {
+        await api.patch(`/events/${event.id}`, data);
+        navigate(`/events/${event.id}`);
+      } else {
+        const response = await api.post('/events', data);
+        navigate(`/events/${response.data.id}`);
+      }
     } catch (error: any) {
-      handleFormError<CreateEventFormInputs>(error, setError);
+      handleFormError<EventFormInputs>(error, setError);
     }
   };
 
@@ -136,7 +155,9 @@ export function CreateEventForm() {
         />
       </FormField>
 
-      <SubmitButton loading={isSubmitting}>Create Event</SubmitButton>
+      <SubmitButton loading={isSubmitting}>
+        {event ? 'Update Event' : 'Create Event'}
+      </SubmitButton>
     </form>
   );
 }

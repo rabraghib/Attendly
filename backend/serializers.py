@@ -33,6 +33,7 @@ class EventSerializer(serializers.ModelSerializer):
     organizer = UserSerializer(read_only=True)
     remaining_spots = serializers.SerializerMethodField()
     my_booking = serializers.SerializerMethodField()
+    can_edit = serializers.SerializerMethodField()
 
     class Meta:
         model = Event
@@ -53,6 +54,10 @@ class EventSerializer(serializers.ModelSerializer):
                     'created_at': booking.created_at,
                 }
         return None
+
+    def get_can_edit(self, obj):
+        user = self.context['request'].user
+        return user.is_authenticated and user.id == obj.organizer.id
 
 
 class EventDetailSerializer(EventSerializer):
