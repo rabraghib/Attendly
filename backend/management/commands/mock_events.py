@@ -10,15 +10,12 @@ class Command(BaseCommand):
     help = "Seed the database with 100 dummy events"
 
     def handle(self, *args, **kwargs):
-        organizer = User.objects.filter(is_staff=True).first()
-        if not organizer:
-            self.stdout.write(self.style.ERROR("Create an admin user first.."))
-            return
-
+        users = User.objects.order_by('?')
         for _ in range(100):
-            start = fake.future_datetime(end_date="+30d", tzinfo=timezone.utc)
+            start = fake.future_datetime(end_date="+30d")
             end = start + timezone.timedelta(hours=random.randint(1, 8))
 
+            organizer = random.choice(users)
             Event.objects.create(
                 organizer=organizer,
                 title=fake.catch_phrase(),
