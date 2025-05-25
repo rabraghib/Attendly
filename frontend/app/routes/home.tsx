@@ -15,7 +15,7 @@ export default function Home() {
 
   return (
     <>
-      <div className="bg-gradient-to-b from-red-50 to-transparent">
+      <div className="bg-gradient-to-b from-purple-100 to-transparent">
         <div className="app-container py-20 md:py-28 text-center">
           <h1 className="text-2xl md:text-4xl font-bold text-center text-slate-800">
             {!isAuthenticated

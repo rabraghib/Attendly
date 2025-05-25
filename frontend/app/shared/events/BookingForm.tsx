@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router';
+import { useNavigate, Link } from 'react-router';
 import api from '~/core/api';
 import type { IEvent } from '~/core/models';
 import { handleFormError } from '../utils/errors';
@@ -8,6 +8,7 @@ import FormField from '../components/FormField';
 import SubmitButton from '../components/SubmitButton';
 import IconButton from '../components/IconButton';
 import { MinusIcon, PlusIcon } from 'lucide-react';
+import { useAuth } from '~/core/auth';
 
 type BookingFormInputs = {
   quantity: number;
@@ -15,6 +16,7 @@ type BookingFormInputs = {
 
 export function BookingForm({ event }: { event: IEvent }) {
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
   const {
     setError,
     handleSubmit,
@@ -36,6 +38,19 @@ export function BookingForm({ event }: { event: IEvent }) {
       handleFormError<BookingFormInputs>(error, setError);
     }
   };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="space-y-4 bg-white p-4 rounded-md">
+        <div className="text-slate-600">
+          Please log in to book tickets for this event.
+        </div>
+        <Link className="w-full" to="/login">
+          <SubmitButton>Log in to Book</SubmitButton>
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <form
@@ -80,7 +95,6 @@ export function BookingForm({ event }: { event: IEvent }) {
         </div>
       </FormField>
 
-      <br />
       <SubmitButton loading={isSubmitting}>
         Book ticket{quantity > 1 ? 's' : ''}
       </SubmitButton>
